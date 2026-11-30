@@ -27,6 +27,34 @@ test('operators only see their own notices while administrators see all notices'
     $this->getJson('/api/avisos')->assertOk()->assertJsonCount(2, 'data');
 });
 
+test('notices are ordered by date with finalized notices last', function () {
+    $admin = Usuario::factory()->create(['rol' => 'admin']);
+    $tomorrow = Aviso::factory()->create([
+        'fecha' => '2026-12-01',
+        'hora' => '08:00',
+        'urgencia' => 'urgente',
+    ]);
+    $today = Aviso::factory()->create([
+        'fecha' => '2026-11-30',
+        'hora' => '18:00',
+        'urgencia' => 'baja',
+    ]);
+    $cancelado = Aviso::factory()->cancelado()->create([
+        'fecha' => '2026-11-01',
+    ]);
+    $finalizado = Aviso::factory()->finalizado()->create([
+        'fecha' => '2026-10-01',
+    ]);
+    Sanctum::actingAs($admin);
+
+    $this->getJson('/api/avisos')
+        ->assertOk()
+        ->assertJsonPath('data.0.id', $today->aviso_id)
+        ->assertJsonPath('data.1.id', $tomorrow->aviso_id)
+        ->assertJsonPath('data.2.id', $cancelado->aviso_id)
+        ->assertJsonPath('data.3.id', $finalizado->aviso_id);
+});
+
 test('creating a notice defaults it to pending and queues an assignment notification', function () {
     Queue::fake();
     $admin = Usuario::factory()->create(['rol' => 'admin']);

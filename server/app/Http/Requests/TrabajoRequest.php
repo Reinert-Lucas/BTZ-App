@@ -28,8 +28,8 @@ class TrabajoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'trabajo_realizado' => ['required', 'string', 'max:255'],
-            'desperfecto' => ['required', 'string', 'max:255'],
+            'trabajo_realizado' => ['required', 'string', 'max:1500'],
+            'desperfecto' => ['required', 'string', 'max:1500'],
             'aviso_id' => [
                 'required',
                 'integer',

@@ -56,6 +56,40 @@ test('an operator can submit work and finalize their pending notice', function (
     ]);
 });
 
+test('an operator can submit work descriptions up to 1500 characters', function () {
+    $operario = Usuario::factory()->operario()->create();
+    $aviso = Aviso::factory()->create(['usuario_id' => $operario->usuario_id]);
+    $descripcion = str_repeat('x', 1500);
+
+    Sanctum::actingAs($operario);
+
+    $response = $this->postJson('/api/trabajos', [
+        'trabajo_realizado' => $descripcion,
+        'desperfecto' => $descripcion,
+        'aviso_id' => $aviso->aviso_id,
+    ]);
+
+    $response->assertCreated();
+    $this->assertDatabaseHas('trabajos', [
+        'aviso_id' => $aviso->aviso_id,
+        'trabajo_realizado' => $descripcion,
+        'desperfecto' => $descripcion,
+    ]);
+});
+
+test('an operator cannot submit work descriptions longer than 1500 characters', function () {
+    $operario = Usuario::factory()->operario()->create();
+    $aviso = Aviso::factory()->create(['usuario_id' => $operario->usuario_id]);
+    Sanctum::actingAs($operario);
+
+    $this->postJson('/api/trabajos', [
+        'trabajo_realizado' => str_repeat('x', 1501),
+        'desperfecto' => str_repeat('x', 1501),
+        'aviso_id' => $aviso->aviso_id,
+    ])->assertUnprocessable()
+        ->assertJsonValidationErrors(['trabajo_realizado', 'desperfecto']);
+});
+
 test('an operator cannot submit work for another operators notice', function () {
     $operario = Usuario::factory()->operario()->create();
     $aviso = Aviso::factory()->create();

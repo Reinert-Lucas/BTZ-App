@@ -119,26 +119,18 @@ class AvisoService
             ->paginate(10)
             ->withQueryString();
     }
-    /** Ordenar los avisos [Fecha -> Hora -> Urgencia] */
+    /** Mantener pendientes primero, ordenar por fecha y dejar finalizados al final. */
     private function ordenarAvisos($query)
     {
         return $query
             ->orderByRaw("
                 CASE estado
                     WHEN 'pendiente' THEN 1
-                    ELSE 4
+                    WHEN 'finalizado' THEN 3
+                    ELSE 2
                 END
             ")
-            ->orderBy('fecha')
-            ->orderBy('hora')
-            ->orderByRaw("
-                CASE urgencia
-                    WHEN 'urgente' THEN 1
-                    WHEN 'media' THEN 2
-                    WHEN 'baja' THEN 3
-                    ELSE 4
-                END
-            ");
+            ->orderBy('fecha');
     }
     public function show(int $aviso)
     {
