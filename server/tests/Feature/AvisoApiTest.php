@@ -27,23 +27,31 @@ test('operators only see their own notices while administrators see all notices'
     $this->getJson('/api/avisos')->assertOk()->assertJsonCount(2, 'data');
 });
 
-test('notices are ordered by date with finalized notices last', function () {
+test('notices are ordered by creation date, scheduled date and resolved status', function () {
     $admin = Usuario::factory()->create(['rol' => 'admin']);
     $tomorrow = Aviso::factory()->create([
         'fecha' => '2026-12-01',
         'hora' => '08:00',
         'urgencia' => 'urgente',
+        'created_at' => '2026-11-30 09:00:00',
+        'updated_at' => '2026-11-30 09:00:00',
     ]);
     $today = Aviso::factory()->create([
         'fecha' => '2026-11-30',
         'hora' => '18:00',
         'urgencia' => 'baja',
+        'created_at' => '2026-11-30 10:00:00',
+        'updated_at' => '2026-11-30 10:00:00',
     ]);
     $cancelado = Aviso::factory()->cancelado()->create([
         'fecha' => '2026-11-01',
+        'created_at' => '2026-12-01 10:00:00',
+        'updated_at' => '2026-12-01 10:00:00',
     ]);
     $finalizado = Aviso::factory()->finalizado()->create([
         'fecha' => '2026-10-01',
+        'created_at' => '2026-12-01 09:00:00',
+        'updated_at' => '2026-12-01 09:00:00',
     ]);
     Sanctum::actingAs($admin);
 

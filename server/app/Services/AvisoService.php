@@ -119,18 +119,19 @@ class AvisoService
             ->paginate(10)
             ->withQueryString();
     }
-    /** Mantener pendientes primero, ordenar por fecha y dejar finalizados al final. */
+    /** Mantener pendientes primero, mostrar primero los mas recientes y dejar resueltos al final. */
     private function ordenarAvisos($query)
     {
         return $query
             ->orderByRaw("
                 CASE estado
                     WHEN 'pendiente' THEN 1
-                    WHEN 'finalizado' THEN 3
                     ELSE 2
                 END
             ")
-            ->orderBy('fecha');
+            ->orderByDesc('created_at')
+            ->orderBy('fecha')
+            ->orderBy('hora');
     }
     public function show(int $aviso)
     {
