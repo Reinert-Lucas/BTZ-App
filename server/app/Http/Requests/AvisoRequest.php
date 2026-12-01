@@ -28,7 +28,7 @@ class AvisoRequest extends FormRequest
             'fecha' => ['required', 'date_format:Y-m-d'],
             'hora' => ['required', 'date_format:H:i,H:i:s'],
             'direccion' => ['required', 'string', 'max:100'],
-            'telefono' => ['required', 'string', 'max:20'],
+            'telefono' => ['required', 'string', 'max:255'],
             'mensaje' => ['nullable', 'string', 'max:255'],
             'observacion' => ['nullable', 'string', 'max:255'],
             // Estado obligatorio solo al actualizar.

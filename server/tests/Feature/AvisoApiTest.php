@@ -52,6 +52,33 @@ test('creating a notice defaults it to pending and queues an assignment notifica
     ]);
 });
 
+test('notice phone accepts up to 255 characters', function () {
+    Queue::fake();
+    $admin = Usuario::factory()->create(['rol' => 'admin']);
+    $operario = Usuario::factory()->operario()->create();
+    $cliente = Cliente::factory()->create();
+    Sanctum::actingAs($admin);
+
+    $payload = [
+        'fecha' => '2026-11-06',
+        'hora' => '10:30',
+        'direccion' => 'Calle de prueba 123',
+        'telefono' => str_repeat('1', 255),
+        'urgencia' => 'media',
+        'usuario_id' => $operario->usuario_id,
+        'cliente_id' => $cliente->cliente_id,
+    ];
+
+    $this->postJson('/api/avisos', $payload)
+        ->assertCreated()
+        ->assertJsonPath('data.telefono', $payload['telefono']);
+
+    $payload['telefono'] = str_repeat('1', 256);
+    $this->postJson('/api/avisos', $payload)
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['telefono']);
+});
+
 test('a notice without a submitted job cannot be marked finalized', function () {
     $admin = Usuario::factory()->create(['rol' => 'admin']);
     $aviso = Aviso::factory()->create();

@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->date('fecha');
             $table->time('hora');
             $table->string('direccion', 100);
-            $table->string('telefono', 20);
+            $table->string('telefono', 255);
             $table->text('mensaje')->nullable();
             $table->text('observacion')->nullable();
             $table->enum('estado', ['pendiente', 'finalizado', 'cancelado'])->default('pendiente');

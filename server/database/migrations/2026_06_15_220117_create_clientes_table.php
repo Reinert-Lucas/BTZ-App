@@ -13,7 +13,7 @@ return new class extends Migration {
         Schema::create('clientes', function (Blueprint $table) {
             $table->id('cliente_id')->autoIncrement();
             $table->string('nombre', 50);
-            $table->string('email', 50);
+            $table->string('email', 50)->nullable();
             $table->boolean('asegurado')->default(false);
             $table->string('asegurado_detalle')->nullable();
             $table->softDeletes('deleted_at', 0);

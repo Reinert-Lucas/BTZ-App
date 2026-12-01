@@ -193,6 +193,7 @@
                     android:background="@drawable/bg_campo_formulario"
                     android:hint="Número de teléfono"
                     android:inputType="phone"
+                    android:maxLength="255"
                     android:paddingStart="14dp"
                     android:paddingEnd="14dp"
                     android:singleLine="true"

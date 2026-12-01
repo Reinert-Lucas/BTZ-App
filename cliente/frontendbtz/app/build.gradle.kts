@@ -23,10 +23,10 @@ android {
 
     buildTypes {
     debug {
-        buildConfigField("String", "BASE_URL", "\"http://192.168.0.7:8000/api/\"")
+        buildConfigField("String", "BASE_URL", "\"https://btzinstalaciones.com/api/\"")
     }
     release {
-        buildConfigField("String", "BASE_URL", "\"https://btz.tudominio.com/api/\"")
+        buildConfigField("String", "BASE_URL", "\"https://btzinstalaciones.com/api/\"")
         isMinifyEnabled = true
         proguardFiles(
             getDefaultProguardFile("proguard-android-optimize.txt"),

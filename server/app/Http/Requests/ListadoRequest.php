@@ -32,7 +32,7 @@ class ListadoRequest extends FormRequest
             'dni' => ['nullable', 'string', 'max:9'],
             'rol' => ['nullable', Rule::in(['admin', 'operario'])],
             'direccion' => ['nullable', 'string', 'max:100'],
-            'telefono' => ['nullable', 'string', 'max:20'],
+            'telefono' => ['nullable', 'string', 'max:255'],
             'asegurado_detalle' => ['nullable', 'string', 'max:255'],
             'fecha' => ['nullable', 'date_format:Y-m-d'],
             'hora' => ['nullable', 'date_format:H:i,H:i:s'],

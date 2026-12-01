@@ -35,7 +35,7 @@ class ClienteRequest extends FormRequest
     {
         return [
             'nombre' => ['required', 'string', 'max:50'],
-            'email' => ['required', 'email', 'max:50'],
+            'email' => ['email', 'max:50'],
             'asegurado' => ['boolean'],
             'asegurado_detalle' => [
                 Rule::requiredIf(fn() => $this->boolean('asegurado')),

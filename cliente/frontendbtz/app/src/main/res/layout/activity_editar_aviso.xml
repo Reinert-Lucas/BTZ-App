@@ -176,6 +176,7 @@
                     android:background="@drawable/bg_campo_formulario"
                     android:hint="Ingresar teléfono"
                     android:inputType="phone"
+                    android:maxLength="255"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
                     android:textColor="#29263D"
