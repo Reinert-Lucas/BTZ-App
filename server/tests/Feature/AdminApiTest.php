@@ -5,7 +5,6 @@ use App\Models\Cliente;
 use App\Models\Material;
 use App\Models\Usuario;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\Sanctum;
 
 uses(RefreshDatabase::class);
@@ -35,7 +34,7 @@ test('an administrator can create update and soft delete a user', function () {
 
     $response->assertCreated()->assertJsonPath('data.nombre', 'Nuevo operario');
     $usuarioId = $response->json('data.id');
-    $this->assertTrue(Hash::check('password123', Usuario::findOrFail($usuarioId)->password));
+    $this->assertSame('password123', Usuario::findOrFail($usuarioId)->password);
 
     $this->putJson('/api/usuarios/' . $usuarioId, [
         'nombre' => 'Operario actualizado',
@@ -47,6 +46,18 @@ test('an administrator can create update and soft delete a user', function () {
 
     $this->deleteJson('/api/usuarios/' . $usuarioId)->assertOk();
     $this->assertSoftDeleted('usuarios', ['usuario_id' => $usuarioId]);
+});
+
+test('an administrator can retrieve a password in user detail but not in the list', function () {
+    Sanctum::actingAs(Usuario::factory()->create(['rol' => 'admin']));
+    $usuario = Usuario::factory()->create(['password' => 'password123']);
+
+    $this->getJson('/api/usuarios/' . $usuario->usuario_id)
+        ->assertOk()
+        ->assertJsonPath('data.password', 'password123');
+
+    $listado = $this->getJson('/api/usuarios')->assertOk();
+    $this->assertArrayNotHasKey('password', $listado->json('data.0'));
 });
 
 test('an administrator cannot delete their own account', function () {

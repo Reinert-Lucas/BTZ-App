@@ -28,15 +28,15 @@ class TrabajoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'trabajo_realizado' => ['required', 'string', 'max:255'],
-            'desperfecto' => ['required', 'string', 'max:255'],
+            'trabajo_realizado' => ['required', 'string', 'max:1500'],
+            'desperfecto' => ['required', 'string', 'max:1500'],
             'aviso_id' => [
                 'required',
                 'integer',
                 Rule::exists('avisos', 'aviso_id')->whereNull('deleted_at'),
                 Rule::unique('trabajos', 'aviso_id'),
             ],
-            'materiales' => ['required', 'array', 'min:1'],
+            'materiales' => ['nullable', 'array'],
             'materiales.*.material_id' => [
                 'required',
                 'integer',

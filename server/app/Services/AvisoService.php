@@ -31,14 +31,15 @@ class AvisoService
         $inputs = [
             ['label' => 'Fecha', 'field' => 'fecha', 'type' => 'date'],
             ['label' => 'Hora', 'field' => 'hora', 'type' => 'time'],
-            ['label' => 'Direccion', 'field' => 'direccion', 'type' => 'text'],
-            ['label' => 'Telefono', 'field' => 'telefono', 'type' => 'tel'],
-            ['label' => 'Mensaje', 'field' => 'mensaje', 'type' => 'textarea'],
-            ['label' => 'Observacion', 'field' => 'observacion', 'type' => 'textarea'],
+            ['label' => 'Direccion', 'field' => 'direccion', 'type' => 'text', 'maxlength' => 255],
+            ['label' => 'Telefono', 'field' => 'telefono', 'type' => 'textarea', 'rows' => 1, 'maxlength' => 255, 'auto_grow' => true],
+            ['label' => 'Mensaje', 'field' => 'mensaje', 'type' => 'textarea', 'rows' => 4, 'maxlength' => 2000, 'auto_grow' => true],
+            ['label' => 'Observacion', 'field' => 'observacion', 'type' => 'textarea', 'rows' => 4, 'maxlength' => 2000, 'auto_grow' => true],
             [
                 'label' => 'Urgencia',
                 'field' => 'urgencia',
                 'type' => 'select',
+                'default' => 'urgente',
                 'options' => [
                     'urgente' => 'Urgente',
                     'media' => 'Media',
@@ -118,26 +119,18 @@ class AvisoService
             ->paginate(10)
             ->withQueryString();
     }
-    /** Ordenar los avisos [Fecha -> Hora -> Urgencia] */
+    /** Mantener pendientes primero, ordenar por fecha y dejar finalizados al final. */
     private function ordenarAvisos($query)
     {
         return $query
             ->orderByRaw("
                 CASE estado
                     WHEN 'pendiente' THEN 1
-                    ELSE 4
+                    WHEN 'finalizado' THEN 3
+                    ELSE 2
                 END
             ")
-            ->orderBy('fecha')
-            ->orderBy('hora')
-            ->orderByRaw("
-                CASE urgencia
-                    WHEN 'urgente' THEN 1
-                    WHEN 'media' THEN 2
-                    WHEN 'baja' THEN 3
-                    ELSE 4
-                END
-            ");
+            ->orderBy('fecha');
     }
     public function show(int $aviso)
     {

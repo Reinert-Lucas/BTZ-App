@@ -485,9 +485,9 @@ class TrabajoActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            if (trabajoRealizado.length > 255) {
+            if (trabajoRealizado.length > 1500) {
                 editTextTrabajoRealizado.error =
-                    "Máximo 255 caracteres"
+                    "Máximo 1500 caracteres"
 
                 return@setOnClickListener
             }
@@ -499,9 +499,9 @@ class TrabajoActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            if (desperfecto.length > 255) {
+            if (desperfecto.length > 1500) {
                 editTextDesperfectoTrabajo.error =
-                    "Máximo 255 caracteres"
+                    "Máximo 1500 caracteres"
 
                 return@setOnClickListener
             }
@@ -518,16 +518,6 @@ class TrabajoActivity : AppCompatActivity() {
 
             val materialesSeleccionados =
                 materialTrabajoAdapter.obtenerMateriales()
-
-            if (materialesSeleccionados.isEmpty()) {
-                Toast.makeText(
-                    this,
-                    "Agregá al menos un material",
-                    Toast.LENGTH_SHORT
-                ).show()
-
-                return@setOnClickListener
-            }
 
             val materialesRequest =
                 materialesSeleccionados.map {
